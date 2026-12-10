@@ -26,7 +26,7 @@ This repository follows a structured software engineering workflow with requirem
 - Continuous integration: GitHub Actions
 - Development environment: Visual Studio Code
 - Operating system: Ubuntu22
-- External dependencies: OpenCV
+- External dependencies: OpenCV, PointCloudLibrary, Open3D
 
 Do not introduce new dependencies, frameworks, or programming languages without justification and explicit approval.
 
@@ -35,9 +35,9 @@ Do not introduce new dependencies, frameworks, or programming languages without 
 - `Architecture/`: static and dynamic software architecture.
 - `Specs/`: software requirements and traceability.
 - `Code/`: software implementation and build configuration.
-- `Code/include/`: public and internal header files.
-- `Code/src/`: source code implementation.
-- `Code/tests/`: software verification tests.
+- `Code/include/`: all `.hpp` files, including public, internal, and test headers.
+- `Code/src/`: production `.cpp` files.
+- `Code/tests/`: unit, integration, and system test sources and resources.
 - `Data/`: local datasets, recordings, and experimental data.
 - `Scripts/`: build, execution, testing, and automation scripts.
 - `Config/`: configuration files, when applicable.
@@ -56,7 +56,7 @@ The following files and directories define the authoritative project artifacts:
 | Project overview and usage | `README.md` |
 | Agent instructions | `AGENTS.md` |
 | Software requirements | `Specs/specs.md` |
-| Static architecture | `Architecture/workspace.dsl` |
+| Static architecture | `Architecture/soft_arq.dsl` |
 | Dynamic execution flow | `Architecture/main-flow.drawio` |
 | Additional dynamic diagrams | `Architecture/*.drawio` |
 | Software implementation | `Code/` |
@@ -132,7 +132,7 @@ The project-specific requirement types and coverage rules must be defined before
 
 The static architecture is maintained in:
 
-`Architecture/workspace.dsl`
+`Architecture/soft_arq.dsl`
 
 Architecture is documented using Structurizr DSL and the C4 model.
 
@@ -182,6 +182,7 @@ For reverse-engineering tasks, distinguish source-code-reachable execution paths
 
 ## 10. Coding Standards
 
+- Place every `.hpp` file under `Code/include/` and production `.cpp` files under `Code/src/`. Place test `.cpp` files under `Code/tests/` in their corresponding test category.
 - Follow the configured C++ language standard.
 - Follow existing project naming and formatting conventions.
 - Prefer clear, maintainable, and modular implementations.
@@ -201,11 +202,13 @@ Project-specific naming, formatting, numerical, memory, and performance constrai
 
 ## 11. Testing and Verification
 
-Tests are maintained in:
+C++ test sources are maintained in:
 
 - `Code/tests/unit/`
 - `Code/tests/integration/`
 - `Code/tests/system/`
+
+Generate test executables under `tests/unit/`, `tests/integration/`, or `tests/system/` within the CMake build directory, according to their category.
 
 Rules:
 
@@ -242,19 +245,19 @@ Rules:
 
 ## 13. Build and Execution
 
-Project build and execution commands:
+Run the following commands from the repository root. Use `Code/build/` for the CMake build tree. The main executable is `Code/build/aeriprism_main`. Test executables go in their category directories under `Code/build/tests/`.
 
-- Dependency installation: [TO BE DEFINED]
-- CMake configuration: [TO BE DEFINED]
-- Build: [TO BE DEFINED]
-- Unit tests: [TO BE DEFINED]
-- Integration tests: [TO BE DEFINED]
-- System tests: [TO BE DEFINED]
-- Application execution: [TO BE DEFINED]
-- Requirements validation: [TO BE DEFINED]
-- Architecture validation: [TO BE DEFINED]
-- Code formatting: [TO BE DEFINED]
-- Static analysis: [TO BE DEFINED]
+- Dependency installation: on Ubuntu 22.04, run `sudo apt install build-essential cmake libgtest-dev libc++1`. Extract the official Open3D 0.19 C++ SDK with the CXX11 ABI and pass its installation directory as `CMAKE_PREFIX_PATH`. Open3D must provide `RaycastingScene`.
+- CMake configuration: `cmake -S Code -B Code/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/path/to/open3d-sdk"`. Use `-DBUILD_TESTING=OFF` for an application-only build.
+- Build: `./Scripts/build.sh -DCMAKE_PREFIX_PATH="/path/to/open3d-sdk"`. After configuration, `cmake --build Code/build --parallel` also builds the project.
+- Unit tests: `ctest --test-dir Code/build --output-on-failure -R '^SurfaceModelTest[.]'`.
+- Integration tests: no integration tests are registered with CTest yet.
+- System tests: no system tests are registered with CTest yet.
+- Application execution: `./Scripts/run.sh "/path/to/model.ply"`. Relative PLY paths are resolved from the caller's working directory.
+- Requirements validation: with OpenFastTrace installed, run `java -jar "/path/to/openfasttrace.jar" trace Specs Architecture Code/include Code/src Code/tests`. The current requirements-to-tests mapping is provisional and the test coverage tags are pending.
+- Architecture validation: with Structurizr CLI installed, run `/path/to/structurizr.sh validate -workspace Architecture/soft_arq.dsl`.
+- Code formatting: there is no configured formatter. Follow the established source style and use `git diff --check` to check patch whitespace.
+- Static analysis: there is no configured standalone analyzer. For compiler diagnostics, run `./Scripts/build.sh -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic"` after configuring Open3D.
 
 Prefer existing scripts in `Scripts/` and documented project commands.
 

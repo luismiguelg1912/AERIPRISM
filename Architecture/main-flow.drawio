@@ -1,0 +1,144 @@
+<mxfile host="65bd71144e" pages="1">
+    <diagram id="general" name="Flujo general">
+        <mxGraphModel dx="563" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="420" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="main" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Helvetica;fontSize=13;spacing=8;verticalAlign=middle;" value="&lt;b&gt;main&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="55" width="300" x="150" y="65" as="geometry"/>
+                </mxCell>
+                <object label="Lectura y comprobación del modelo 3D" link="data:page/id,surface-model-flow" id="read-model">
+                    <mxCell parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Helvetica;fontSize=13;spacing=8;verticalAlign=middle;" vertex="1">
+                        <mxGeometry height="70" width="300" x="150" y="176" as="geometry"/>
+                    </mxCell>
+                </object>
+                <mxCell id="main-to-read-model" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="read-model">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="surface-model-flow" name="Lectura y comprobación del modelo 3D">
+        <mxGraphModel dx="678" dy="958" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1100" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;text;strokeColor=none;fillColor=none;align=left;fontSize=26;" value="&lt;b&gt;Modelo de superficie 3D&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="46" width="850" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="load-title" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;text;strokeColor=none;fillColor=none;align=left;fontSize=18;" value="&lt;b&gt;Carga de la malla&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="32" width="330" x="40" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="query-title" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;text;strokeColor=none;fillColor=none;align=left;fontSize=18;" value="&lt;b&gt;Consulta de intersecciones&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="32" width="340" x="600" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="path" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;fillColor=#F0EBFA;strokeColor=#9988B8;" value="&lt;b&gt;SurfaceModel::loadPly(path)&lt;/b&gt;&lt;br&gt;Ruta del archivo PLY" vertex="1">
+                    <mxGeometry height="56" width="320" x="40" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="read" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;readPlyMesh(path)&lt;/b&gt;&lt;br&gt;Leer PLY 1.0 ASCII o binario&lt;br&gt;Extraer XYZ, caras, RGB y normales si están presentes" vertex="1">
+                    <mxGeometry height="82" width="320" x="40" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-valid" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rhombus;fillColor=#FFF2CF;strokeColor=#C5A65A;" value="¿Lectura correcta y&lt;br&gt;malla válida?" vertex="1">
+                    <mxGeometry height="88" width="210" x="95" y="348" as="geometry"/>
+                </mxCell>
+                <mxCell id="load-error" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#FCE9E8;strokeColor=#C87975;" value="&lt;b&gt;std::runtime_error&lt;/b&gt;&lt;br&gt;Error de carga" vertex="1">
+                    <mxGeometry height="55" width="170" x="382" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="scene" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;Preparar la escena Open3D&lt;/b&gt;&lt;br&gt;Trasladar los vértices a coordenadas locales Float32 y registrar los triángulos" vertex="1">
+                    <mxGeometry height="78" width="320" x="40" y="486" as="geometry"/>
+                </mxCell>
+                <mxCell id="loaded" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=35;fillColor=#E5F4EB;strokeColor=#659F80;" value="&lt;b&gt;Devolver SurfaceModel&lt;/b&gt;&lt;br&gt;Malla y escena reutilizables" vertex="1">
+                    <mxGeometry height="60" width="320" x="40" y="621" as="geometry"/>
+                </mxCell>
+                <mxCell id="access" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;mesh() / vertexCloud()&lt;/b&gt;&lt;br&gt;Acceso en solo lectura a las caras y a los vértices, según el método" vertex="1">
+                    <mxGeometry height="70" width="320" x="40" y="724" as="geometry"/>
+                </mxCell>
+                <mxCell id="rays" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;fillColor=#F0EBFA;strokeColor=#9988B8;" value="&lt;b&gt;SurfaceModel::firstHits(rays)&lt;/b&gt;&lt;br&gt;Modelo cargado y lote de rayos" vertex="1">
+                    <mxGeometry height="56" width="320" x="600" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="empty" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rhombus;fillColor=#FFF2CF;strokeColor=#C5A65A;" value="¿Lote vacío?" vertex="1">
+                    <mxGeometry height="80" width="210" x="655" y="219" as="geometry"/>
+                </mxCell>
+                <mxCell id="empty-result" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=35;fillColor=#E5F4EB;strokeColor=#659F80;" value="&lt;b&gt;Devolver vector vacío&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="58" width="170" x="950" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="prepare" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;Preparar cada rayo&lt;/b&gt;&lt;br&gt;Validar origen y dirección, normalizar y convertir a coordenadas locales Float32" vertex="1">
+                    <mxGeometry height="88" width="320" x="600" y="348" as="geometry"/>
+                </mxCell>
+                <mxCell id="ray-error" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#FCE9E8;strokeColor=#C87975;" value="&lt;b&gt;std::invalid_argument&lt;/b&gt;&lt;br&gt;Rayo inválido" vertex="1">
+                    <mxGeometry height="55" width="170" x="950" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="cast" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;RaycastingScene::CastRays&lt;/b&gt;&lt;br&gt;Consultar el lote en la escena reutilizada" vertex="1">
+                    <mxGeometry height="78" width="320" x="600" y="486" as="geometry"/>
+                </mxCell>
+                <mxCell id="hit" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rhombus;fillColor=#FFF2CF;strokeColor=#C5A65A;" value="¿Impacto finito&lt;br&gt;para este rayo?" vertex="1">
+                    <mxGeometry height="88" width="210" x="655" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="miss" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;Conservar std::nullopt&lt;/b&gt;&lt;br&gt;para este rayo" vertex="1">
+                    <mxGeometry height="60" width="170" x="950" y="614" as="geometry"/>
+                </mxCell>
+                <mxCell id="point" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=12;fillColor=#EAF2FC;strokeColor=#7095C5;" value="&lt;b&gt;Guardar Hit&lt;/b&gt;&lt;br&gt;Punto en coordenadas originales&lt;br&gt;e índice de la cara" vertex="1">
+                    <mxGeometry height="70" width="320" x="600" y="724" as="geometry"/>
+                </mxCell>
+                <mxCell id="batch" parent="1" style="whiteSpace=wrap;html=1;spacing=6;fontColor=#203247;fontSize=14;rounded=1;arcSize=35;fillColor=#E5F4EB;strokeColor=#659F80;" value="&lt;b&gt;Devolver resultados&lt;/b&gt;&lt;br&gt;Un resultado por rayo, en el orden de entrada" vertex="1">
+                    <mxGeometry height="68" width="320" x="600" y="858" as="geometry"/>
+                </mxCell>
+                <mxCell id="path-to-read" edge="1" parent="1" source="path" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="read" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="read-to-mesh-valid" edge="1" parent="1" source="read" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="mesh-valid" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-valid-to-load-error" edge="1" parent="1" source="mesh-valid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="load-error" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-valid-to-scene" edge="1" parent="1" source="mesh-valid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="scene" value="Sí">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="scene-to-load-error" edge="1" parent="1" source="scene" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="load-error" value="Fuera de rango">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="scene-to-loaded" edge="1" parent="1" source="scene" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="loaded" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="loaded-to-access" edge="1" parent="1" source="loaded" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="access" value="Consultar geometría">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rays-to-empty" edge="1" parent="1" source="rays" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="empty" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="empty-to-empty-result" edge="1" parent="1" source="empty" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="empty-result" value="Sí">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="empty-to-prepare" edge="1" parent="1" source="empty" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="prepare" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="prepare-to-ray-error" edge="1" parent="1" source="prepare" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="ray-error" value="Error">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="prepare-to-cast" edge="1" parent="1" source="prepare" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="cast" value="Lote válido">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cast-to-hit" edge="1" parent="1" source="cast" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="hit" value="Por cada rayo">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="hit-to-miss" edge="1" parent="1" source="hit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="miss" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="hit-to-point" edge="1" parent="1" source="hit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="point" value="Sí">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="point-to-batch" edge="1" parent="1" source="point" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="batch" value="Al completar el lote">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="miss-to-batch" edge="1" parent="1" source="miss" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;strokeColor=#607489;endArrow=block;endFill=1;fontSize=13;" target="batch" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1035" y="900"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
