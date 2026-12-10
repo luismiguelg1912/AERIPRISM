@@ -1,7 +1,7 @@
-workspace "AERIPRISM" "Arquitectura del ejecutable de validación y del modelo de superficie 3D, con una propuesta de proyección de anotaciones." {
+workspace "AERIPRISM" "Arquitectura del ejecutable, del modelo de superficie 3D y de la visualización, con una propuesta de proyección de anotaciones." {
     model {
         aeriprism = softwareSystem "AERIPRISM" "Proyección y reproyección de imágenes aéreas." {
-            cli = container "aeriprism_main" "Recibe la ruta de un PLY y muestra el resumen de la malla validada o un error de carga." "C++17 / CLI" {
+            cli = container "aeriprism_main" "Recibe la ruta de un PLY, muestra el resumen de la malla validada y abre la vista solicitada mediante --mesh o --cloud." "C++17 / CLI" {
                 properties {
                     "Punto de entrada" "Code/src/main.cpp"
                     "Ejecutable" "Code/build/aeriprism_main"
@@ -22,7 +22,18 @@ workspace "AERIPRISM" "Arquitectura del ejecutable de validación y del modelo d
                         "Rayos inválidos" "firstHits rechaza orígenes o direcciones no finitos y direcciones nulas mediante std::invalid_argument."
                         "Escena de intersección" "Open3D RaycastingScene usa coordenadas locales Float32. La escena se reutiliza entre lotes y los impactos se devuelven en el sistema de coordenadas original."
                         "Requisitos propuestos" "Specs/specs.md (req~surface-model.ply-formats~1, req~surface-model.mesh-data~1, req~surface-model.vertex-cloud~1, req~surface-model.invalid-ply~1, req~surface-model.first-hit~1, req~surface-model.batch-results~1, req~surface-model.invalid-rays~1)"
-                        "Visualización" "El consumidor puede dibujar la malla o la nube de vértices a partir de los datos expuestos."
+                        "Datos para visualización" "mesh() y vertexCloud() entregan la geometría en memoria al ejecutable para su uso en la visualización."
+                    }
+                }
+
+                visualization = component "Visualización 3D" "Muestra por separado una malla triangulada y una nube de puntos coloreada a partir de geometría en memoria." "C++17 / Open3D" {
+                    properties {
+                        "Interfaz pública" "Code/include/SurfaceVisualization.hpp (showMesh, showPointCloud)"
+                        "Implementación" "Code/src/SurfaceVisualization.cpp"
+                        "Entrada" "Geometría del modelo cargado y validado, suministrada por el ejecutable."
+                        "Malla" "Representa cada cara como una superficie triangular y conserva la conectividad y las proporciones."
+                        "Nube de puntos" "Representa un punto por posición y conserva su RGB asociado."
+                        "Requisitos propuestos" "Specs/specs.md (req~visualization.model-input~1, req~visualization.triangle-mesh~1, req~visualization.colored-point-cloud~1)"
                     }
                 }
 
@@ -38,17 +49,18 @@ workspace "AERIPRISM" "Arquitectura del ejecutable de validación y del modelo d
 
             cli -> backend "Usa la biblioteca para cargar y validar el PLY." "Enlace estático C++"
             cli -> surface "Carga la malla con loadPly(path) y consulta su geometría con mesh()." "API C++"
+            cli -> visualization "Tras validar el PLY, entrega mesh() o vertexCloud() a showMesh o showPointCloud, según la opción solicitada." "API C++"
         }
     }
 
     views {
-        container aeriprism "AeriprismContainers" "Ejecutable de validación de PLY y biblioteca C++." {
+        container aeriprism "AeriprismContainers" "Ejecutable de validación de PLY y biblioteca AERIPRISM." {
             include cli backend
             autoLayout lr
         }
 
-        component backend "SurfaceModelComponents" "Modelo de superficie y su uso en la proyección de anotaciones." {
-            include cli surface projection
+        component backend "SurfaceModelComponents" "Modelo de superficie, visualización 3D y propuesta de proyección de anotaciones." {
+            include cli surface visualization projection
             autoLayout lr
         }
     }

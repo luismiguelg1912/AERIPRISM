@@ -64,3 +64,36 @@ Los nombres de la tabla pertenecen a la suite `SurfaceModelTest`. Cada fila indi
 | `surface-model.first-hit` | `ReturnsClosestForwardHitAndPreservesMissesAndInputOrder` | Lanzar un rayo no unitario contra dos caras y comprobar el índice y el punto del primer impacto en las coordenadas originales. Falta comprobar la componente Y del punto en este caso. |
 | `surface-model.batch-results` | `ReturnsClosestForwardHitAndPreservesMissesAndInputOrder` | Comprobar un lote ordenado con impacto, ausencia de impacto e impacto, además del resultado de un lote vacío. |
 | `surface-model.invalid-rays` | `ReturnsClosestForwardHitAndPreservesMissesAndInputOrder` | Comprobar el error con dirección nula y componentes no finitas en origen y dirección. El caso actual comprueba la dirección nula y una dirección infinita. |
+
+## Requisitos del componente de visualización 3D
+
+La biblioteca AERIPRISM ofrece visualización independiente de la malla triangulada y de la nube de puntos coloreada del modelo de superficie.
+
+### Entrada de geometría desde el modelo de superficie
+`req~visualization.model-input~1`
+
+El componente de visualización de AERIPRISM deberá ofrecer operaciones independientes para mostrar una malla y una nube de puntos. Cada operación deberá aceptar la geometría ya cargada que expone el modelo de superficie. Ambas operaciones deberán poder invocarse a partir de datos en memoria.
+
+Needs: utest
+
+### Visualización de la malla triangulada
+`req~visualization.triangle-mesh~1`
+
+El componente deberá mostrar la malla como una superficie 3D triangulada. Cada cara visible deberá corresponder a los tres vértices indicados por su conectividad. La representación deberá conservar la geometría y las proporciones relativas de la malla.
+
+Needs: utest, itest
+
+### Visualización de la nube de puntos coloreada
+`req~visualization.colored-point-cloud~1`
+
+El componente deberá mostrar un punto 3D por cada posición de la nube, con el color RGB asociado a ese mismo punto. La correspondencia entre posiciones y colores deberá conservarse durante la preparación de los datos para su visualización.
+
+Needs: utest, itest
+
+### Verificación de la visualización
+
+| Requisito | Prueba unitaria | Prueba de integración |
+|---|---|---|
+| `visualization.model-input` | Las dos pruebas de preparación construyen la geometría en memoria y la entregan al adaptador usado por cada operación. | — |
+| `visualization.triangle-mesh` | `PreservesTriangleConnectivityAndRelativePositions` comprueba las posiciones relativas y los índices de dos caras con borde compartido. | `RendersTwoTriangleInteriors` comprueba píxeles de ambas caras y del fondo en una vista renderizada. |
+| `visualization.colored-point-cloud` | `PreservesPointOrderAndCorrespondingRgb` comprueba el número de puntos y la correspondencia XYZ–RGB. | `RendersRgbPointsInOrder` comprueba que los puntos rojo, verde y azul aparecen en orden en la vista. |

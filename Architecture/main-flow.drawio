@@ -1,6 +1,6 @@
-<mxfile host="65bd71144e" pages="1">
+<mxfile host="65bd71144e" pages="3">
     <diagram id="general" name="Flujo general">
-        <mxGraphModel dx="563" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="420" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1033" dy="533" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="460" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -15,11 +15,19 @@
                 <mxCell id="main-to-read-model" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="read-model">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
+                <object label="&lt;b&gt;Visualización del modelo 3D&lt;/b&gt;&lt;br&gt;Propuesto" link="data:page/id,visualization-flow" id="visualize-model">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=12;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;" vertex="1">
+                        <mxGeometry height="70" width="300" x="150" y="308" as="geometry"/>
+                    </mxCell>
+                </object>
+                <mxCell id="read-model-to-visualize-model" edge="1" parent="1" source="read-model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;dashed=1;" target="visualize-model" value="PLY válido">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="surface-model-flow" name="Lectura y comprobación del modelo 3D">
-        <mxGraphModel dx="678" dy="958" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1100" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1845" dy="952" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1100" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -137,6 +145,50 @@
                             <mxPoint x="1035" y="900"/>
                         </Array>
                     </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="visualization-flow" name="Visualización del modelo 3D">
+        <mxGraphModel dx="804" dy="761" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="610" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;text;strokeColor=none;fillColor=none;align=left;fontSize=20;fontColor=#0F172A;" value="&lt;b&gt;Visualización del modelo 3D&lt;/b&gt;&lt;br&gt;Flujo propuesto" vertex="1">
+                    <mxGeometry height="63" width="650" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="validated-model" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=32;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;" value="&lt;b&gt;SurfaceModel cargado y validado&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="54" width="320" x="270" y="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="view-kind" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rhombus;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;" value="¿Qué representación se solicita?" vertex="1">
+                    <mxGeometry height="100" width="260" x="300" y="203" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-data" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=12;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;" value="&lt;b&gt;main obtiene mesh()&lt;/b&gt;&lt;br&gt;Pasa posiciones y caras al componente" vertex="1">
+                    <mxGeometry height="70" width="300" x="60" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud-data" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=12;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;" value="&lt;b&gt;main obtiene vertexCloud()&lt;/b&gt;&lt;br&gt;Pasa posiciones y RGB al componente" vertex="1">
+                    <mxGeometry height="70" width="300" x="500" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-view" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=12;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;" value="&lt;b&gt;AERIPRISM · Visualización 3D&lt;/b&gt;&lt;br&gt;Muestra la superficie triangulada" vertex="1">
+                    <mxGeometry height="66" width="300" x="60" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud-view" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=14;spacing=8;rounded=1;arcSize=12;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;" value="&lt;b&gt;AERIPRISM · Visualización 3D&lt;/b&gt;&lt;br&gt;Muestra la nube de puntos coloreada" vertex="1">
+                    <mxGeometry height="66" width="300" x="500" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="validated-model-to-view-kind" edge="1" parent="1" source="validated-model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="view-kind" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="view-kind-to-mesh-data" edge="1" parent="1" source="view-kind" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="mesh-data" value="Malla">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="view-kind-to-cloud-data" edge="1" parent="1" source="view-kind" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="cloud-data" value="Nube de puntos">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mesh-data-to-mesh-view" edge="1" parent="1" source="mesh-data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="mesh-view" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud-data-to-cloud-view" edge="1" parent="1" source="cloud-data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontColor=#334155;labelBackgroundColor=#FFFFFF;" target="cloud-view" value="">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>

@@ -60,3 +60,37 @@ Declara el lector PLY interno que usa `SurfaceModel::loadPly()`. Su responsabili
 - **Salida**. Una malla por valor con posiciones XYZ, caras de tres índices desde cero y, cuando estén presentes, RGB y normales por vértice. Si el archivo carece de alguno de esos atributos opcionales, el vector correspondiente queda vacío.
 - **Comportamiento**. Lee la cabecera para determinar la codificación y el orden de las propiedades. Valida los datos de vértice y los índices de cada cara, y conserva el orden de vértices y caras del archivo.
 - **Errores**. Lanza `std::runtime_error` con la ruta y el motivo cuando el archivo no se puede leer o su formato, sus datos o su conectividad no son válidos.
+
+## SurfaceVisualization.hpp
+
+Declara las operaciones públicas de visualización de la biblioteca AERIPRISM. Reciben datos en memoria del modelo de superficie y abren una ventana interactiva de Open3D. Se invocan desde el hilo principal de una sesión gráfica con OpenGL.
+
+### `void showMesh(const SurfaceModel::Mesh& mesh)`
+
+- **Entrada**. La malla con posiciones XYZ y conectividad triangular.
+- **Salida**. Una ventana con la superficie triangulada. La función retorna al cerrar la ventana.
+- **Comportamiento**. Prepara la geometría sin modificar la malla de entrada y representa las caras de ambos lados.
+- **Errores**. Lanza `std::invalid_argument` si faltan vértices o caras, una cara contiene un índice inválido o las posiciones exceden el rango representable. Lanza `std::runtime_error` si el visor no puede mostrar la malla.
+
+### `void showPointCloud(const SurfaceModel::VertexCloud& cloud)`
+
+- **Entrada**. Posiciones XYZ y, si están disponibles, colores RGB por vértice.
+- **Salida**. Una ventana con la nube de puntos. La función retorna al cerrar la ventana.
+- **Comportamiento**. Dibuja un punto por posición con su RGB. Si la nube no contiene colores, usa el color predeterminado del visor.
+- **Errores**. Lanza `std::invalid_argument` si no hay posiciones, el rango de coordenadas no es representable o la colección de colores presente no coincide en longitud con las posiciones. Lanza `std::runtime_error` si el visor no puede mostrar la nube.
+
+## internal/VisualizationGeometry.hpp
+
+Declara las funciones internas que convierten geometría de AERIPRISM al formato del visor Open3D. Preparan los datos en coordenadas locales respecto al primer vértice para reducir la pérdida de precisión cuando la malla utiliza coordenadas globales de gran magnitud.
+
+### `makeDisplayMesh(const SurfaceModel::Mesh& mesh)`
+
+- **Entrada**. Malla triangulada en memoria.
+- **Salida**. Puntero compartido a una `open3d::geometry::TriangleMesh`.
+- **Comportamiento**. Convierte las posiciones a coordenadas locales, comprueba los índices, conserva la conectividad y calcula normales para el renderizado.
+
+### `makeDisplayCloud(const SurfaceModel::VertexCloud& cloud)`
+
+- **Entrada**. Nube en memoria con posiciones y RGB opcional.
+- **Salida**. Puntero compartido a una `open3d::geometry::PointCloud`.
+- **Comportamiento**. Convierte las posiciones a coordenadas locales y los canales RGB de `[0, 255]` a `[0, 1]`, conservando el orden y la correspondencia entre posiciones y colores.
